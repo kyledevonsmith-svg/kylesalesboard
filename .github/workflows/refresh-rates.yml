@@ -2,7 +2,9 @@ name: Refresh published rates
 
 on:
   schedule:
-    - cron: "0 21 * * *"
+    # Once a week: Monday 08:00 Australia/Sydney while daylight saving is in force
+    # (Sunday 21:00 UTC). During standard time that is Monday 07:00 Sydney.
+    - cron: "0 21 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/refresh-public-rates.mjs
+      - name: Keep agreed rates and leave disagreed ones
+        run: node scripts/weekly-plan-refresh.mjs
       - name: Commit a change when the published prices moved
         run: |
           git config user.name "github-actions[bot]"

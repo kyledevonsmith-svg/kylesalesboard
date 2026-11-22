@@ -1,3 +1,6 @@
+// Not the weekly job. The weekly job is scripts/weekly-plan-refresh.mjs.
+// This file rewrites public-plans.js from the public feed and would replace a rate
+// the Drive snapshot and the retailer website disagree on. Do not schedule it.
 // Reads the plans each retailer publishes for customers to join.
 // Supply and usage in that feed are dollars excluding GST. The website and the quote show them including GST, so prices are multiplied by 1.1.
 // Feed-in credits are not. A rate that cannot be shown as one number is left out.

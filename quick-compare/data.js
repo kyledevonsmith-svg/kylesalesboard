@@ -1,7 +1,8 @@
 "use strict";
 /* Quick Compare reference data.
    The home rank does not show these sample factors as a retailer price.
-   Published plans live in public-plans.js, refreshed from retailer websites.
+   Published plans live in public-plans.js. A weekly job reads the Drive snapshot
+   and the retailer websites. A rate those two disagree on is left unchanged.
    Electricity caps for NSW, south-east Queensland and South Australia follow the
    AER Default Market Offer 2026–27 (1 July 2026 to 30 June 2027).
    Victorian figures follow the published Victorian Default Offer shape for 2026–27.
